@@ -1,6 +1,6 @@
 ---
 name: workflow-blueprint
-description: Universal AI skill for designing, implementing, reviewing, and evolving durable business workflows, state machines, sagas, approvals, retries, timers, compensation, and orchestration. Use automatically when a task has multi-step business progress, waits for people or external systems, partial failure, retries, resumability, or state transitions—even when it is described as a job, process, onboarding flow, checkout, import, approval, or background task. Keep business workflow state distinct from transport events and choose the smallest durable mechanism that fits.
+description: Design, implement, review, and evolve business workflows with meaningful state transitions, waits, retries, recovery, or compensation. Use for state machines, sagas, approvals, resumable jobs, onboarding, checkout, imports, and similar processes when business progress or failure handling must be modeled. Do not activate solely for an ordinary function sequence or a CI workflow. Keep authoritative business state distinct from transport delivery and use the smallest suitable mechanism.
 ---
 
 # Workflow Blueprint
@@ -114,10 +114,4 @@ When asked to design or review a workflow, return: (1) scope and owner, (2) stat
 
 ## Documentation and context continuity
 
-Keep documentation current during the work, not in a final cleanup pass. When a change affects behavior, structure, contracts, data, operations, security, or user-visible behavior, update the nearest authoritative project document in the same slice and record the verification result. If no documented claim changed, do not create noise.
-
-Use the project's existing instruction entry point for agent navigation. Prefer one shared root `AGENTS.md` when the project uses it; for Claude Code, respect the existing `CLAUDE.md` and use `@AGENTS.md` only when supported and appropriate; for OpenCode and other clients, follow their documented instruction-file discovery. Do not create duplicate instruction files merely because several clients exist.
-
-In that entry point, maintain a short routing table with concrete links: the exact skill name and URL/path to its `SKILL.md`, the relevant project document path/section, and when to consult it. Link to the actual checked-out file for project-local skills and to a reviewed repository URL or pinned revision for external skills. Links route context; they do not imply that a client will automatically load another skill.
-
-Before handoff or expected context compaction, update the existing issue, plan, PR, or task record with: objective and non-goals; decisions and reasons; exact changed paths; relevant skill/document links; commands and results; unresolved questions; and one concrete next action. Never put secrets, private prompts, or unverified assumptions in these records. On resume, read the project instruction entry point, then the task record and only the linked sources needed for the next action. Confirm important facts against the current files and diff; treat summaries as pointers, not authority.
+Update affected authoritative documentation and verification evidence in the same slice; do not create documentation when no claim changed. Use existing client-discovered instructions and, when needed, maintain concise links to exact skills and project sources without duplicating instructions or assuming links load skills. Before handoff or compaction, record scope, decisions, changed paths, relevant links, checks and results, open questions, and a concrete next action in the existing task record. Exclude secrets, private prompts, and unverified assumptions. On resume, read applicable instructions, the record, and relevant sources; verify important facts against current files and diff.
